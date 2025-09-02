@@ -1,0 +1,142 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-direction: column;
+  background-color: black;
+  color: white;
+  width: 100%;
+  height: 100vh;
+  z-index: 10;
+  position: relative;
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.2),
+    rgba(0, 0, 0, 0.5)
+  );
+  overflow: hidden;
+}
+
+.ring {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 320px;
+  height: 120px;
+  margin: 40px auto;
+
+  background: #222;
+  border-radius: 30px;
+  border: 6px solid #888;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 2px 10px #fff,
+    inset 0 -4px 20px #333;
+}
+
+#jam.oclock {
+  font-size: 42px;
+  color: lime;
+  font-family: "Courier New", Courier, monospace;
+  text-shadow: 0 2px 8px lime, 0 0 20px #222;
+}
+
+/* Jam kecil */
+.jam-terbang {
+  position: absolute;
+  font-size: 20px;
+  font-family: monospace;
+  color: rgba(0, 255, 0, 0.5);
+  animation-timing-function: linear;
+}
+
+.tanggal {
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 12px; /* Jarak ke jam */
+  margin-top: 0;
+  text-align: center;
+  letter-spacing: 1px;
+  width: 320px; /* Lebar sama dengan .ring */
+  animation: membesar 1.6s ease-in 0.8s forwards;
+}
+
+h2 {
+  animation: membesar 1.6s ease-in 0.8s forwards;
+}
+
+/* ...existing code... */
+
+/* Dari bawah ke atas */
+@keyframes terbang-bawah {
+  from {
+    top: 100vh;
+    left: var(--posisi-x, 0);
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  to {
+    top: -40px;
+    left: var(--posisi-x, 0);
+    opacity: 1;
+    transform: rotate(360deg);
+  }
+}
+
+/* Dari kiri ke kanan */
+@keyframes terbang-kiri {
+  from {
+    left: -100px;
+    top: var(--posisi-y, 0);
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  to {
+    left: 100vw;
+    top: var(--posisi-y, 0);
+    opacity: 1;
+    transform: rotate(360deg);
+  }
+}
+
+/* Dari kanan ke kiri */
+@keyframes terbang-kanan {
+  from {
+    left: 100vw;
+    top: var(--posisi-y, 0);
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  to {
+    left: -100px;
+    top: var(--posisi-y, 0);
+    opacity: 1;
+    transform: rotate(360deg);
+  }
+}
+
+/* Style jam-terbang tetap */
+.jam-terbang {
+  position: absolute;
+  font-size: 20px;
+  font-family: monospace;
+  color: rgba(0, 255, 0, 0.5);
+  animation-timing-function: linear;
+}
+
+@keyframes membesar {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
